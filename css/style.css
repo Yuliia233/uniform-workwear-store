@@ -1,4 +1,3 @@
-
 /* =====================================
    1. ОСНОВНІ НАЛАШТУВАННЯ
 ===================================== */
@@ -1313,13 +1312,14 @@ button {
 .product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
     display: block;
     transition: transform 0.4s ease;
 }
 
 .product-card:hover .product-image img {
-    transform: scale(1.04);
+    transform: none;
 }
 
 .product-info {
@@ -1460,7 +1460,6 @@ button {
     border-color: #78866b;
 }
 
-
 /* Заголовок каталогу */
 
 .catalog-page {
@@ -1481,7 +1480,6 @@ button {
     font-size: 18px;
     margin-bottom: 55px;
 }
-
 
 /* Панель фільтрів */
 
@@ -1517,7 +1515,6 @@ button {
     border-color: #78866b;
 }
 
-
 /* Сортування */
 
 .catalog-sorting {
@@ -1539,7 +1536,6 @@ button {
     font-size: 14px;
     cursor: pointer;
 }
-
 
 /* Сітка товарів */
 
@@ -1572,13 +1568,14 @@ button {
 .product-image img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    object-position: center;
     display: block;
-    transition: transform 0.5s;
+    transition: none;
 }
 
 .product-card:hover .product-image img {
-    transform: scale(1.04);
+    transform: none;
 }
 
 .product-info {
@@ -1607,8 +1604,9 @@ button {
 .product-detail {
     color: #777d73;
     font-size: 14px;
-    margin: 5px 0;
 }
+
+    margin: 5px 0;
 
 .product-price {
     color: #596a50;
@@ -3805,4 +3803,487 @@ body.cart-is-open {
 /* Відступ між заголовком і картками переваг */
 .advantages-grid {
     margin-top: 28px;
+}
+
+/* =========================================
+   UNIFORM — PRODUCT DETAIL MODAL
+========================================= */
+
+.product-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(25, 29, 24, 0.72);
+    backdrop-filter: blur(4px);
+}
+
+.product-modal-overlay.is-open {
+    display: flex;
+}
+
+.product-modal {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #f8f8f4;
+    border-radius: 4px;
+    padding: 40px;
+}
+
+.product-modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    z-index: 2;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background: transparent;
+    color: #30372e;
+    font-size: 32px;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.product-modal-close:hover {
+    color: #78866b;
+}
+
+.product-modal-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.product-modal-image {
+    width: 100%;
+    min-height: 400px;
+    background: #e9e9e3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-modal-image img {
+    width: 100%;
+    height: 480px;
+    object-fit: contain;
+    display: block;
+}
+
+.product-modal-info {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.product-modal-category {
+    color: #78866b;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+}
+
+.product-modal-info h2 {
+    margin: 0;
+    color: #30372e;
+    font-size: 30px;
+    line-height: 1.2;
+}
+
+.product-modal-description {
+    margin: 0;
+    color: #62665e;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.product-modal-price {
+    color: #30372e;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.product-modal-option {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.product-modal-option label {
+    color: #30372e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.product-modal-option select,
+.product-modal-option input {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border: 1px solid #d7d9d0;
+    border-radius: 2px;
+    background: #fff;
+    color: #30372e;
+    font: inherit;
+}
+
+.product-modal-option select:focus,
+.product-modal-option input:focus {
+    outline: none;
+    border-color: #78866b;
+}
+
+.product-modal-add {
+    width: 100%;
+    min-height: 52px;
+    padding: 14px 20px;
+    border: none;
+    background: #596a50;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.product-modal-add:hover {
+    background: #30372e;
+}
+
+/* Адаптація для планшетів і телефонів */
+
+@media (max-width: 768px) {
+    .product-modal-overlay {
+        padding: 12px;
+    }
+
+    .product-modal {
+        padding: 50px 20px 24px;
+        max-height: 94vh;
+    }
+
+    .product-modal-content {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .product-modal-image {
+        min-height: 260px;
+    }
+
+    .product-modal-image img {
+        height: 300px;
+    }
+
+    .product-modal-info h2 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 400px) {
+    .product-modal {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .product-modal-image img {
+        height: 240px;
+    }
+}
+/* ========================================
+   UNIFORM — FIX PRODUCT IMAGE DISPLAY
+======================================== */
+
+#productsContainer .product-card .product-image {
+    height: 300px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #eeeee8;
+}
+
+#productsContainer .product-card .product-image img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    transform: none !important;
+}
+
+@media (max-width: 550px) {
+    #productsContainer .product-card .product-image {
+        height: 190px !important;
+    }
+}
+/* =====================================
+   ОБРАНЕ — СЕРДЕЧКО НА КАРТЦІ
+===================================== */
+
+.product-image {
+    position: relative;
+}
+
+.favorite-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d9ded4;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #596a50;
+    font-size: 25px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.favorite-button:hover {
+    transform: scale(1.08);
+}
+
+.favorite-button.is-favorite {
+    color: #a34d4d;
+    border-color: #e2caca;
+}
+
+/* Посилання на обране в шапці */
+
+.uniform-favorites-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #303832;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.uniform-favorites-link:hover {
+    color: #78866b;
+}
+
+.uniform-favorites-link span:first-child {
+    font-size: 23px;
+}
+
+/* Повідомлення на сторінці обраного */
+
+#favoritesEmpty {
+    text-align: center;
+    padding: 45px 15px;
+}
+
+#favoritesEmpty a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #596a50;
+    text-decoration: underline;
+}
+
+/* Адаптація */
+
+@media (max-width: 700px) {
+    .uniform-favorites-link {
+        font-size: 12px;
+    }
+
+    .favorite-button {
+        width: 34px;
+        height: 34px;
+        font-size: 22px;
+    }
+}
+
+/* =====================================
+   HOME PAGE — LANGUAGE HOVER FIX
+===================================== */
+
+/* Контейнер двох мов */
+.brand-header .language-switch {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: #687260;
+}
+
+/* Кожна кнопка окремо */
+.brand-header .language-switch .language-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: #30372e;
+    padding: 9px 12px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+/* Активна мова та мова під курсором */
+.brand-header .language-switch .language-btn.active,
+.brand-header .language-switch .language-btn:hover {
+    background: #78866b;
+    border-color: #78866b;
+    color: #ffffff;
+}
+
+/* Контейнер не підсвічується цілком */
+.brand-header .language-switch:hover {
+    background: transparent;
+    color: #687260;
+}
+/* =====================================
+   FAVORITES — FULL PRODUCT IMAGES
+===================================== */
+
+.favorites-content .product-image {
+    height: 300px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: #eeeee8;
+}
+
+.favorites-content .product-image img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    transform: none !important;
+}
+
+.favorites-content .product-card:hover .product-image img {
+    transform: none !important;
+}
+
+@media (max-width: 550px) {
+    .favorites-content .product-image {
+        height: 190px !important;
+    }
+}
+/* =====================================
+   FAVORITES — FIX PRODUCT IMAGES
+===================================== */
+
+#favoritesContainer .product-image {
+    height: 360px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eeeee8;
+}
+
+#favoritesContainer .product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    transform: none !important;
+}
+
+#favoritesContainer .product-image:hover img {
+    transform: none !important;
+}
+
+@media (max-width: 550px) {
+    #favoritesContainer .product-image {
+        height: 240px;
+    }
+}
+/* FAVORITES — LANGUAGE BUTTON HOVER */
+
+.uniform-header .language-switch {
+    background: transparent !important;
+}
+
+.uniform-header .language-switch:hover {
+    background: transparent !important;
+}
+
+.uniform-header .language-switch .language-btn {
+    background: transparent;
+    color: #30372e;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+/* Перемикач мов у каталозі */
+.uniform-header .uniform-languages .language-switch {
+    color: #000000 !important;
+    background: transparent !important;
+    border: 1px solid #d8dbd1 !important;
+    opacity: 1 !important;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Наведення — темно-оливковий фон, чорний текст */
+.uniform-header .uniform-languages .language-switch:hover {
+    background: #596a50 !important;
+    color: #000000 !important;
+    border-color: transparent !important;
+}
+
+/* Активна мова */
+.uniform-header .uniform-languages .language-switch.active {
+    color: #000000 !important;
+    background: transparent !important;
+    border-color: #d8dbd1 !important;
+    font-weight: 700;
+}
+
+/* Активна мова при наведенні */
+.uniform-header .uniform-languages .language-switch.active:hover {
+    background: #596a50 !important;
+    color: #000000 !important;
+    border-color: transparent !important;
+}
+/* Перемикач мов на сторінці Обране */
+.favorites-language-btn {
+    color: #30372e !important;
+    background: transparent !important;
+    border: 1px solid #d8dbd1 !important;
+    opacity: 1 !important;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Наведення — оливковий фон, чорний текст */
+.favorites-language-btn:hover {
+    background: #596a50 !important;
+    color: #000000 !important;
+    border-color: transparent !important;
+}
+
+/* Активна мова */
+.favorites-language-btn.active {
+    color: #000000 !important;
+    background: transparent !important;
+    border-color: #d8dbd1 !important;
+    font-weight: 700;
+}
+
+/* Активна мова при наведенні */
+.favorites-language-btn.active:hover {
+    background: #596a50 !important;
+    color: #000000 !important;
+    border-color: transparent !important;
 }

@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="UNIFORM — робочий одяг, взуття та аксесуари">
+    <title>Каталог | UNIFORM</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="uniform-catalog-page">
+
+
+
+<header class="uniform-header">
+    <div class="uniform-header-inner">
+
+        <a href="index.html" class="uniform-logo">UNIFORM</a>
+
+        <nav class="uniform-nav">
+            <a href="index.html" data-i18n="home">Головна</a>
+            <a href="catalog.html" class="current" data-i18n="catalog">Каталог</a>
+            <a href="index.html#about" data-i18n="about">Про нас</a>
+            <a href="index.html#contacts" data-i18n="contacts">Контакти</a>
+        </nav>
+
+        <div class="uniform-header-actions">
+
+            <form class="uniform-search" id="searchForm">
+                <input
+                    type="search"
+                    id="productSearch"
+                    placeholder="Пошук товарів..."
+                    data-i18n-placeholder="search"
+                >
+                <button type="submit" aria-label="Пошук">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                        <path d="m16 16 5 5"></path>
+                    </svg>
+                </button>
+            </form>
+<a href="favorites.html" class="uniform-favorites-link">
+    <span>♡</span>
+    <span data-i18n="favorites">Обране</span>
+    <span class="cart-count" id="favoritesCount">0</span>
+</a>
+            <button class="uniform-cart-button" id="cartOpen" type="button">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.5L22 8H6"></path>
+                    <circle cx="10" cy="20" r="1"></circle>
+                    <circle cx="18" cy="20" r="1"></circle>
+                </svg>
+                <span data-i18n="cart">Кошик</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </button>
+
+            <div class="uniform-languages">
+                <button class="language-switch active" data-lang="uk" type="button">UA</button>
+                <span>/</span>
+                <button class="language-switch" data-lang="en" type="button">EN</button>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<main>
+
+
+<section class="catalog-hero">
+    <div class="catalog-container">
+
+        <button class="catalog-back-button" id="catalogBack" type="button">
+            <span>←</span>
+            <span data-i18n="back">Назад</span>
+        </button>
+
+        <span class="section-number">04 / OUR COLLECTION</span>
+
+        <h1 data-i18n="title">Каталог робочого одягу</h1>
+
+        <p data-i18n="intro">
+            Практичний одяг для роботи, комфорту та щоденного використання.
+        </p>
+
+    </div>
+</section>
+
+
+
+    <section class="catalog-content">
+        <div class="catalog-container">
+
+            <div class="catalog-toolbar">
+
+                <div class="catalog-filters">
+                    <button class="filter-button active" data-category="all" data-i18n="all" type="button">Усі товари</button>
+                    <button class="filter-button" data-category="men" data-i18n="men" type="button">Чоловічий одяг</button>
+                    <button class="filter-button" data-category="women" data-i18n="women" type="button">Жіночий одяг</button>
+                    <button class="filter-button" data-category="shoes" data-i18n="shoes" type="button">Взуття</button>
+                    <button class="filter-button" data-category="accessories" data-i18n="accessories" type="button">Аксесуари</button>
+                </div>
+
+                <div class="catalog-sort">
+                    <label for="catalogSort" data-i18n="sort">Сортувати:</label>
+                    <select id="catalogSort">
+                        <option value="popular" data-i18n="popular">За популярністю</option>
+                        <option value="low" data-i18n="low">Спочатку дешевші</option>
+                        <option value="high" data-i18n="high">Спочатку дорожчі</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="catalog-results">
+               <span id="productsCount">30 товарів</span>
+            </div>
+
+            <div class="products-grid" id="productsContainer"></div>
+
+            <p class="catalog-empty" id="emptyMessage" hidden data-i18n="empty">
+                На жаль, товарів не знайдено.
+            </p>
+
+        </div>
+    </section>
+
+</main>
+
+
+<!-- Модальне вікно детальної картки товару -->
+<div class="product-modal-overlay" id="productModal">
+
+    <div class="product-modal" role="dialog" aria-modal="true" aria-labelledby="productModalName">
+
+        <button
+            type="button"
+            class="product-modal-close"
+            id="productModalClose"
+            aria-label="Закрити"
+        >×</button>
+
+        <div class="product-modal-content">
+
+            <div class="product-modal-image">
+                <img src="" alt="" id="productModalImage">
+            </div>
+
+            <div class="product-modal-info">
+
+                <span class="section-number">UNIFORM / PRODUCT</span>
+
+                <span class="product-modal-category" id="productModalCategory"></span>
+
+                <h2 id="productModalName"></h2>
+
+                <p class="product-modal-description" id="productModalDescription"></p>
+
+                <div class="product-modal-price" id="productModalPrice"></div>
+
+                <div class="product-modal-option">
+                    <label for="productModalSize" data-i18n="size">Розмір</label>
+                    <select id="productModalSize">
+                        <option value="">Оберіть розмір</option>
+                    </select>
+                </div>
+
+                <div class="product-modal-option">
+                    <label for="productModalQuantity" data-i18n="quantity">Кількість</label>
+                    <input
+                        type="number"
+                        id="productModalQuantity"
+                        min="1"
+                        value="1"
+                    >
+                </div>
+
+                <button
+                    type="button"
+                    class="product-modal-add"
+                    id="productModalAdd"
+                    data-i18n="add"
+                >
+                    Додати в кошик
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Затемнення фону кошика -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- Бічна панель кошика -->
+<aside class="cart-drawer" id="cartDrawer" aria-label="Кошик">
+
+    <div class="cart-drawer-header">
+        <h2 data-i18n="cartTitle">Ваш кошик</h2>
+        <button type="button" id="cartClose" class="cart-close" aria-label="Закрити">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-empty" id="cartEmpty" data-i18n="cartEmpty">
+        Ваш кошик поки порожній.
+    </div>
+
+    <div class="cart-drawer-footer">
+
+        <div class="cart-total-row">
+            <span data-i18n="total">Разом:</span>
+            <strong id="cartTotal">0 грн</strong>
+        </div>
+
+        <button
+            type="button"
+            class="checkout-button"
+            id="checkoutOpen"
+            data-i18n="checkout"
+        >
+            Оформити замовлення
+        </button>
+
+        <button
+            type="button"
+            class="cart-clear"
+            id="cartClear"
+            data-i18n="clearCart"
+        >
+            Очистити кошик
+        </button>
+
+        <p class="cart-demo-note" data-i18n="demoNote">
+            Демонстраційний кошик. Оформлення замовлення поки недоступне.
+        </p>
+
+    </div>
+</aside>
+
+
+
+<!-- Затемнення фону кошика -->
+<div class="cart-overlay" id="cartOverlay"></div>
+
+<!-- Бічна панель кошика -->
+<aside class="cart-drawer" id="cartDrawer" aria-label="Кошик">
+
+    <div class="cart-drawer-header">
+        <h2 data-i18n="cartTitle">Ваш кошик</h2>
+        <button type="button" id="cartClose" class="cart-close" aria-label="Закрити">×</button>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-empty" id="cartEmpty" data-i18n="cartEmpty">
+        Ваш кошик поки порожній.
+    </div>
+
+    <div class="cart-drawer-footer">
+
+        <div class="cart-total-row">
+            <span data-i18n="total">Разом:</span>
+            <strong id="cartTotal">0 грн</strong>
+        </div>
+
+        <button
+            type="button"
+            class="checkout-button"
+            id="checkoutOpen"
+            data-i18n="checkout"
+        >
+            Оформити замовлення
+        </button>
+
+        <button
+            type="button"
+            class="cart-clear"
+            id="cartClear"
+            data-i18n="clearCart"
+        >
+            Очистити кошик
+        </button>
+
+        <p class="cart-demo-note" data-i18n="demoNote">
+            Демонстраційний кошик. Оформлення замовлення поки недоступне.
+        </p>
+
+    </div>
+
+</aside>
+
+
+<!-- Модальне вікно оформлення замовлення -->
+<div class="checkout-overlay" id="checkoutModal">
+
+    <div class="checkout-modal">
+
+        <div class="checkout-modal-header">
+            <div>
+                <span class="section-number">UNIFORM / CHECKOUT</span>
+                <h2 data-i18n="checkoutTitle">Оформлення замовлення</h2>
+                <p data-i18n="checkoutIntro">Заповніть контактні дані для оформлення замовлення.</p>
+            </div>
+
+            <button type="button" class="checkout-close" id="checkoutClose">×</button>
+        </div>
+
+        <div class="checkout-summary">
+            <span data-i18n="orderAmount">Сума замовлення:</span>
+            <strong id="checkoutTotal">0 грн</strong>
+        </div>
+
+        <form id="checkoutForm" novalidate>
+
+            <div class="checkout-field">
+                <label for="checkoutName" data-i18n="nameLabel">Ім'я та прізвище *</label>
+                <input
+                    type="text"
+                    id="checkoutName"
+                    data-i18n-placeholder="namePlaceholder"
+                    placeholder="Наприклад, Іван Петренко"
+                >
+                <small class="checkout-error" id="checkoutNameError"></small>
+            </div>
+
+            <div class="checkout-field">
+                <label for="checkoutPhone" data-i18n="phoneLabel">Номер телефону *</label>
+                <input
+                    type="tel"
+                    id="checkoutPhone"
+                    data-i18n-placeholder="phonePlaceholder"
+                    placeholder="0XX XXX XX XX"
+                >
+                <small class="checkout-error" id="checkoutPhoneError"></small>
+            </div>
+
+            <div class="checkout-field">
+                <label for="checkoutEmail" data-i18n="emailLabel">Електронна пошта *</label>
+                <input
+                    type="email"
+                    id="checkoutEmail"
+                    data-i18n-placeholder="emailPlaceholder"
+                    placeholder="example@email.com"
+                >
+                <small class="checkout-error" id="checkoutEmailError"></small>
+            </div>
+
+            <div class="checkout-field">
+                <label for="checkoutCity" data-i18n="cityLabel">Місто *</label>
+                <input
+                    type="text"
+                    id="checkoutCity"
+                    data-i18n-placeholder="cityPlaceholder"
+                    placeholder="Ваше місто"
+                >
+                <small class="checkout-error" id="checkoutCityError"></small>
+            </div>
+
+            <div class="checkout-field">
+                <label for="checkoutAddress" data-i18n="addressLabel">Адреса доставки *</label>
+                <input
+                    type="text"
+                    id="checkoutAddress"
+                    data-i18n-placeholder="addressPlaceholder"
+                    placeholder="Вулиця, будинок, відділення"
+                >
+                <small class="checkout-error" id="checkoutAddressError"></small>
+            </div>
+
+            <div class="checkout-field">
+                <label for="checkoutComment" data-i18n="commentLabel">Коментар до замовлення</label>
+                <textarea
+                    id="checkoutComment"
+                    rows="3"
+                    data-i18n-placeholder="commentPlaceholder"
+                    placeholder="Додаткова інформація (необов'язково)"
+                ></textarea>
+            </div>
+
+            <p class="checkout-required-note" data-i18n="requiredNote">
+                * Обов'язкові поля
+            </p>
+
+            <button type="submit" class="checkout-submit" data-i18n="checkoutSubmit">
+                Підтвердити замовлення
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Повідомлення про успішне оформлення -->
+<div class="checkout-success-overlay" id="checkoutSuccess">
+
+    <div class="checkout-success-modal">
+
+        <div class="checkout-success-icon">✓</div>
+
+        <h2 data-i18n="successTitle">Дякуємо за замовлення!</h2>
+
+        <p data-i18n="successText">
+            Ваше демонстраційне замовлення успішно оформлено.
+            Дякуємо, що обрали UNIFORM!
+        </p>
+
+        <button type="button" id="checkoutSuccessClose" data-i18n="continueShopping">
+            Продовжити покупки
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- Футер каталогу -->
+<footer class="catalog-footer">
+    <div class="catalog-container">
+        <a href="index.html" class="footer-logo">UNIFORM</a>
+        <p>© 2026 UNIFORM. <span data-i18n="rights">Усі права захищені.</span></p>
+    </div>
+</footer>
+
+
+<script src="js/catalog.js"></script>
+
+</body>
+</html>
+

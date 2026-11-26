@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 
+
 <body>
 
     <!-- ФІРМОВИЙ БЛОК -->
@@ -34,7 +35,6 @@
 
     </header>
 
-
     <!-- НАВІГАЦІЯ -->
     <nav class="navigation">
 
@@ -43,8 +43,19 @@
         <a href="#story" data-i18n="about">Про нас</a>
         <a href="#contacts" data-i18n="contacts">Контакти</a>
 
-    </nav>
+        <a href="favorites.html" class="home-favorites-link">
+            <span class="home-action-icon">♡</span>
+            <span data-i18n="favorites">Обране</span>
+            <span class="home-favorites-count" id="homeFavoritesCount">0</span>
+        </a>
 
+        <a href="catalog.html#cart" class="home-cart-link">
+            <span class="home-action-icon">🛒</span>
+            <span data-i18n="cart">Кошик</span>
+            <span class="home-cart-count" id="homeCartCount">0</span>
+        </a>
+
+    </nav>
 
     <!-- ОСНОВНИЙ ВМІСТ -->
     <main>
@@ -137,7 +148,7 @@
 
                 <div class="category-grid">
 
-                    <a href="#products" class="category-card category-men">
+                    <a href="catalog.html?category=men" class="category-card category-men">
 
                         <span class="category-number">01</span>
 
@@ -150,7 +161,7 @@
                     </a>
 
 
-                    <a href="#products" class="category-card category-women">
+                    <a href="catalog.html?category=women" class="category-card category-women">
 
                         <span class="category-number">02</span>
 
@@ -163,7 +174,7 @@
                     </a>
 
 
-                    <a href="#products" class="category-card category-shoes">
+                    <a href="catalog.html?category=shoes" class="category-card category-shoes">
 
                         <span class="category-number">03</span>
 
@@ -176,7 +187,7 @@
                     </a>
 
 
-                    <a href="#products" class="category-card category-accessories">
+                    <a href="catalog.html?category=accessories" class="category-card category-accessories">
 
                         <span class="category-number">04</span>
 
@@ -408,7 +419,7 @@
 
 
     <!-- ІСТОРІЯ UNIFORM -->
-    <section class="about-section" id="story">
+    <section class="about-story" id="story">
 
         <div class="about-story-panel">
 
@@ -645,16 +656,15 @@
 
                         <span data-i18n="addressLabel">АДРЕСА</span>
 
-                        <p>Україна, м. Умань, вул. Соборна, 73</p>
+                        <p data-i18n="addressValue">Україна, м. Умань, вул. Соборна, 73</p>
 
                     </div>
-
 
                     <div class="contact-item">
 
                         <span data-i18n="hoursLabel">ГРАФІК РОБОТИ</span>
 
-                        <p>Понеділок – п'ятниця: 09:00–18:00</p>
+                        <p data-i18n="hoursValue">Понеділок – п'ятниця: 09:00–18:00</p>
 
                     </div>
 
@@ -691,26 +701,26 @@
     </section>
 
 
-    <!-- ПІДВАЛ САЙТУ -->
-    <footer class="footer" id="contacts">
 
-        <a href="#home" class="footer-logo">
-            UNIFORM
-        </a>
+<!-- ПІДВАЛ САЙТУ -->
+<footer class="footer" id="contacts">
 
-        <p data-i18n="footerText">
-            Професійний одяг для кожної професії.
-        </p>
+    <a href="#home" class="footer-logo">
+        UNIFORM
+    </a>
 
-        <span>
-            © 2026 UNIFORM. All rights reserved.
-        </span>
+    <p data-i18n="footerText">
+        Професійний одяг для кожної професії.
+    </p>
 
-    </footer>
+    <span data-i18n="footerRights">
+        © 2026 UNIFORM. Усі права захищені.
+    </span>
 
+</footer>
 
-    <!-- JAVASCRIPT -->
-    <script src="js/script.js"></script>
+<script src="js/script.js"></script>
+<script src="js/home-header.js"></script>
 
 </body>
 </html>

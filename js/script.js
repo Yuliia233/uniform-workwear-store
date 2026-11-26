@@ -19,6 +19,7 @@ const translations = {
         about: "Про нас",
         contacts: "Контакти",
         cart: "Кошик",
+        favorites: "Обране",
 
         collection: "НОВА КОЛЕКЦІЯ",
         heroTitle: "Робочий одяг<br>нового покоління",
@@ -113,7 +114,11 @@ const translations = {
         contactMessageText: "Потрібна консультація щодо асортименту, розмірів або оформлення замовлення? Звертайтеся до нашої команди підтримки.",
         contactButton: "ЗВ'ЯЗАТИСЯ З НАМИ",
 
-        footerText: "Професійний одяг для кожної професії."
+        footerText: "Професійний одяг для кожної професії.",
+        footerRights: "© 2026 UNIFORM. Усі права захищені.",
+        cityValue: "м. Умань, Україна",
+        addressValue: "Україна, м. Умань, вул. Соборна, 73",
+        hoursValue: "Понеділок – п'ятниця: 09:00–18:00",
     },
 
 
@@ -125,6 +130,7 @@ const translations = {
         about: "About us",
         contacts: "Contact",
         cart: "Cart",
+        favorites: "Favorites",
 
         collection: "NEW COLLECTION",
         heroTitle: "Workwear<br>for a new generation",
@@ -219,7 +225,11 @@ const translations = {
         contactMessageText: "Need advice about our products, sizes or ordering? Contact our support team.",
         contactButton: "CONTACT US",
 
-        footerText: "Professional clothing for every profession."
+        footerText: "Professional clothing for every profession.",
+        footerRights: "© 2026 UNIFORM. All rights reserved.",
+        cityValue: "Uman, Ukraine",
+        addressValue: "Ukraine, Uman, Soborna St., 73",
+        hoursValue: "Monday – Friday: 9:00 AM–6:00 PM",
     }
 
 };

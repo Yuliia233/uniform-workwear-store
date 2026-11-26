@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Обрані товари UNIFORM">
+    <title>Обране | UNIFORM</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="uniform-catalog-page">
+
+<header class="uniform-header">
+    <div class="uniform-header-inner">
+
+        <a href="index.html" class="uniform-logo">UNIFORM</a>
+
+       <nav class="uniform-nav">
+    <a href="index.html" data-favorites-i18n="home">Головна</a>
+    <a href="catalog.html" data-favorites-i18n="catalog">Каталог</a>
+    <a href="index.html#about" data-favorites-i18n="about">Про нас</a>
+    <a href="index.html#contacts" data-favorites-i18n="contacts">Контакти</a>
+</nav>
+
+<div class="uniform-header-actions">
+    <div class="language-switch">
+        <button type="button" class="language-btn favorites-language-btn"
+                data-language="uk">UA</button>
+        <button type="button" class="language-btn favorites-language-btn"
+                data-language="en">EN</button>
+    </div>
+</div>
+
+</header>
+
+<main>
+   <section class="catalog-hero">
+    <div class="catalog-container">
+        <span class="section-number">UNIFORM / FAVORITES</span>
+        <h1 data-favorites-i18n="title">Обране</h1>
+        <p data-favorites-i18n="intro">Товари, які вам сподобалися.</p>
+    </div>
+</section>
+
+    <section class="catalog-content">
+        <div class="catalog-container">
+
+            <div class="products-grid" id="favoritesContainer"></div>
+<p class="catalog-empty" id="favoritesEmpty">
+    <span data-favorites-i18n="empty">
+        У вас поки немає обраних товарів.
+    </span>
+    <br>
+    <a href="catalog.html" data-favorites-i18n="goToCatalog">
+        Перейти до каталогу
+    </a>
+</p>
+
+        </div>
+    </section>
+</main>
+
+<footer class="catalog-footer">
+    <div class="catalog-container">
+        <a href="index.html" class="footer-logo">UNIFORM</a>
+        <p>© 2026 UNIFORM. Усі права захищені.</p>
+    </div>
+</footer>
+
+<script src="js/favorites.js"></script>
+
+</body>
+</html>
